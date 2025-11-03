@@ -14,9 +14,9 @@ export default function Home() {
       <header className="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50">
         <div className="container flex h-16 items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center">
-              <Car className="w-6 h-6 text-primary-foreground" />
-            </div>
+          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-red-600 via-yellow-400 to-green-600 flex items-center justify-center">
+            <Car className="w-6 h-6 text-white" />
+          </div>
             <h1 className="text-xl font-bold text-foreground">ParkBF</h1>
           </div>
           <nav className="flex items-center gap-4">
@@ -156,7 +156,7 @@ export default function Home() {
           <h3 className="text-3xl font-bold text-center mb-12">Comment ça marche ?</h3>
           <div className="max-w-4xl mx-auto grid md:grid-cols-3 gap-8">
             <div className="text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-2xl font-bold mx-auto">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-600 to-red-700 text-white flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 1
               </div>
               <h4 className="text-xl font-semibold">Trouvez un parking</h4>
@@ -166,7 +166,7 @@ export default function Home() {
             </div>
 
             <div className="text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-2xl font-bold mx-auto">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-500 text-gray-900 flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 2
               </div>
               <h4 className="text-xl font-semibold">Payez en ligne</h4>
@@ -176,7 +176,7 @@ export default function Home() {
             </div>
 
             <div className="text-center space-y-4">
-              <div className="w-16 h-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-2xl font-bold mx-auto">
+              <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-600 to-green-700 text-white flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 3
               </div>
               <h4 className="text-xl font-semibold">Présentez votre QR code</h4>

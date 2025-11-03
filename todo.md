@@ -28,3 +28,6 @@
 - [ ] Système d'abonnements
 - [ ] Support multilingue (Français/Anglais)
 - [ ] Mode hors ligne (PWA)
+
+## Améliorations demandées
+- [x] Adapter les couleurs de l'application aux couleurs nationales du Burkina Faso (rouge, vert, jaune)
