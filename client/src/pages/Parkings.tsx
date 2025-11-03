@@ -2,7 +2,7 @@ import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { trpc } from "@/lib/trpc";
-import { MapPin, Car, ArrowLeft } from "lucide-react";
+import { MapPin, Car, ArrowLeft, Map } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { getLoginUrl } from "@/const";
 
@@ -66,7 +66,15 @@ export default function Parkings() {
               <ArrowLeft className="h-5 w-5" />
             </Button>
           </Link>
-          <h1 className="text-xl font-bold">Parkings disponibles</h1>
+          <div className="flex-1">
+            <h1 className="text-xl font-bold">Parkings disponibles</h1>
+          </div>
+          <Link href="/parkings/map">
+            <Button variant="outline" size="sm">
+              <Map className="w-4 h-4 mr-2" />
+              Carte
+            </Button>
+          </Link>
         </div>
       </header>
 

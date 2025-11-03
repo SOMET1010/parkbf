@@ -140,7 +140,7 @@ export default function MesTickets() {
 
                   {transaction.parkedAt && (
                     <div className="pt-2 border-t">
-                      <span className="text-sm text-muted-foreground">Pris en garde le:</span>
+                      <span className="text-sm text-muted-foreground">Parké le:</span>
                       <p className="text-sm font-medium">
                         {new Date(transaction.parkedAt).toLocaleString('fr-FR')}
                       </p>

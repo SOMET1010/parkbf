@@ -59,3 +59,10 @@
 - [x] Générer les icônes pour Android (différentes tailles)
 - [x] Configurer les meta tags PWA dans index.html
 - [x] Créer le guide de génération d'APK (GUIDE_APK.md)
+
+## Améliorations demandées
+- [x] Remplacer "gardiennage" par "parkage" partout dans l'application
+- [x] Intégrer Google Maps pour visualiser les parkings
+- [x] Permettre d'enregistrer un parking avec position GPS via Google Maps (admin uniquement)
+- [x] Afficher tous les parkings sur une carte interactive
+- [x] Trouver le parking le plus proche de la position actuelle (bouton Ma position)

@@ -46,7 +46,7 @@ export default function Home() {
         <div className="container">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-              Gardiennage de Véhicules Digital au Burkina Faso
+              Parkage de Véhicules Digital au Burkina Faso
             </h2>
             <p className="text-xl text-muted-foreground">
               Déposez votre véhicule, payez par mobile money et recevez un numéro simple à 3 chiffres. C'est tout !
@@ -122,7 +122,7 @@ export default function Home() {
                 </div>
                 <CardTitle>Tarifs Officiels</CardTitle>
                 <CardDescription>
-                  Respect strict des tarifs fixés par la mairie de Ouagadougou pour le gardiennage. Transparence garantie.
+                  Respect strict des tarifs fixés par la mairie de Ouagadougou pour le parkage. Transparence garantie.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -211,7 +211,7 @@ export default function Home() {
             <CardContent className="p-12 text-center space-y-6">
               <h3 className="text-3xl font-bold">Prêt à commencer ?</h3>
               <p className="text-lg opacity-90 max-w-2xl mx-auto">
-                Rejoignez des milliers d'automobilistes et motards qui utilisent déjà ParkBF pour un gardiennage sécurisé de leurs véhicules.
+                Rejoignez des milliers d'automobilistes et motards qui utilisent déjà ParkBF pour un parkage sécurisé de leurs véhicules.
               </p>
               {isAuthenticated ? (
                 <Link href="/parkings">

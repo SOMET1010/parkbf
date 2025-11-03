@@ -16,7 +16,7 @@ export default function Parqueur() {
 
   const parkVehicle = trpc.transactions.parkVehicle.useMutation({
     onSuccess: (data) => {
-      toast.success(`Véhicule pris en garde : ${data.transaction.vehicleType.toUpperCase()}`);
+      toast.success(`Véhicule parké : ${data.transaction.vehicleType.toUpperCase()}`);
       setLastScannedTicket(data.transaction);
       setCode("");
     },
@@ -148,7 +148,7 @@ export default function Parqueur() {
             <Card className="border-green-500/50 bg-green-50 dark:bg-green-950/20">
               <CardHeader>
                 <CardTitle className="text-center text-green-700 dark:text-green-400">
-                  Prendre un véhicule en garde
+                  Parker un véhicule
                 </CardTitle>
                 <CardDescription className="text-center">
                   Tapez le code à 3 chiffres du client
@@ -268,7 +268,7 @@ export default function Parqueur() {
           disabled={code.length !== 3 || parkVehicle.isPending || returnVehicle.isPending}
         >
           <Check className="w-6 h-6 mr-2" />
-          {activeTab === "entrees" ? "Prendre en garde" : "Rendre le véhicule"}
+          {activeTab === "entrees" ? "Parker le véhicule" : "Rendre le véhicule"}
         </Button>
       </div>
     </div>
