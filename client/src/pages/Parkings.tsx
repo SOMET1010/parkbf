@@ -80,34 +80,26 @@ export default function Parkings() {
         ) : parkings && parkings.length > 0 ? (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {parkings.map((parking) => (
-              <Card key={parking.id} className="hover:shadow-lg transition-shadow">
+              <Card key={parking.id} className="hover:shadow-lg transition-all hover:scale-105">
                 <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex-1">
-                      <CardTitle className="text-lg">{parking.name}</CardTitle>
-                      <CardDescription className="mt-1">
-                        {getParkingTypeLabel(parking.type)}
-                      </CardDescription>
+                  <div className="flex flex-col items-center text-center space-y-3">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center">
+                      <MapPin className="w-10 h-10 text-white" />
                     </div>
-                    <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                      <MapPin className="w-5 h-5 text-primary" />
-                    </div>
+                    <CardTitle className="text-xl">{parking.name}</CardTitle>
+                    <CardDescription className="text-base">
+                      {getParkingTypeLabel(parking.type)}
+                    </CardDescription>
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="text-sm text-muted-foreground">
-                    <MapPin className="w-4 h-4 inline mr-1" />
+                  <div className="text-center text-sm text-muted-foreground">
                     {parking.address}
                   </div>
-                  {parking.capacity && (
-                    <div className="text-sm text-muted-foreground">
-                      <Car className="w-4 h-4 inline mr-1" />
-                      Capacité: {parking.capacity} places
-                    </div>
-                  )}
                   <Link href={`/parking/${parking.id}`}>
-                    <Button className="w-full">
-                      Payer le stationnement
+                    <Button className="w-full text-lg py-6" size="lg">
+                      <Car className="w-6 h-6 mr-2" />
+                      Déposer un véhicule
                     </Button>
                   </Link>
                 </CardContent>

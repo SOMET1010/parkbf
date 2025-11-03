@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { trpc } from "@/lib/trpc";
-import { ArrowLeft, QrCode, CheckCircle2, Clock, XCircle } from "lucide-react";
+import { ArrowLeft, QrCode, CheckCircle2, Clock, XCircle, Car } from "lucide-react";
 import { Link } from "wouter";
 import { getLoginUrl } from "@/const";
 
@@ -98,41 +98,43 @@ export default function MesTickets() {
         ) : transactions && transactions.length > 0 ? (
           <div className="max-w-3xl mx-auto space-y-4">
             {transactions.map((transaction) => (
-              <Card key={transaction.id}>
+              <Card key={transaction.id} className="overflow-hidden">
+                <div className="bg-gradient-to-r from-red-600 via-yellow-400 to-green-600 h-2"></div>
                 <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="space-y-1">
-                      <CardTitle className="text-lg">
-                        Ticket #{transaction.id}
-                      </CardTitle>
-                      <CardDescription>
-                        {new Date(transaction.createdAt).toLocaleString('fr-FR')}
-                      </CardDescription>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                        <QrCode className="w-6 h-6 text-primary" />
+                      </div>
+                      <div>
+                        <CardTitle className="text-2xl font-black">
+                          N° {transaction.ticketNumber}
+                        </CardTitle>
+                        <CardDescription className="text-xs">
+                          {new Date(transaction.createdAt).toLocaleString('fr-FR')}
+                        </CardDescription>
+                      </div>
                     </div>
                     {getStatusBadge(transaction)}
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  <div className="grid grid-cols-2 gap-4 text-sm">
-                    <div>
-                      <span className="text-muted-foreground">Type de véhicule:</span>
-                      <p className="font-medium capitalize">{transaction.vehicleType}</p>
+                  <div className="grid grid-cols-2 gap-4">
+                    <div className="flex items-center gap-2 p-3 bg-muted/30 rounded-lg">
+                      <Car className="w-8 h-8 text-primary" />
+                      <div>
+                        <p className="text-xs text-muted-foreground">Véhicule</p>
+                        <p className="font-bold capitalize">{transaction.vehicleType}</p>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-muted-foreground">Montant:</span>
-                      <p className="font-medium">{transaction.amount} FCFA</p>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Paiement:</span>
-                      <p className="font-medium capitalize">
-                        {transaction.paymentMethod.replace('_', ' ')}
-                      </p>
-                    </div>
-                    <div>
-                      <span className="text-muted-foreground">Expire le:</span>
-                      <p className="font-medium">
-                        {new Date(transaction.expiresAt).toLocaleString('fr-FR')}
-                      </p>
+                    <div className="flex items-center gap-2 p-3 bg-muted/30 rounded-lg">
+                      <div className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-white font-bold text-xs">
+                        F
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground">Montant</p>
+                        <p className="font-bold">{transaction.amount} FCFA</p>
+                      </div>
                     </div>
                   </div>
 

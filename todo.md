@@ -42,3 +42,8 @@
 - [x] Retirer les champs optionnels (plaque, description) pour accélérer le processus
 - [x] Mettre en avant uniquement le numéro de ticket (4 chiffres)
 - [x] Simplifier l'interface pour un processus ultra-rapide
+
+## Amélioration visuelle pour accessibilité
+- [x] Ajouter de gros pictogrammes pour les types de véhicules
+- [x] Pictogrammes colorés pour les méthodes de paiement
+- [x] Interface plus visuelle et moins textuelle

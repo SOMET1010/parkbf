@@ -213,38 +213,61 @@ export default function ParkingDetail() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <RadioGroup value={vehicleType} onValueChange={(v) => setVehicleType(v as any)}>
-                <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-accent/5 cursor-pointer">
-                  <RadioGroupItem value="velo" id="velo" />
-                  <Label htmlFor="velo" className="flex items-center gap-3 cursor-pointer flex-1">
-                    <Bike className="w-5 h-5" />
-                    <span className="flex-1">Vélo</span>
-                    <span className="font-semibold">
-                      {tarif?.vehicleType === "velo" ? `${tarif.prixUnitaire} FCFA` : "-"}
+              <div className="grid grid-cols-3 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setVehicleType("velo")}
+                  className={`p-6 rounded-xl border-2 transition-all ${
+                    vehicleType === "velo"
+                      ? "border-primary bg-primary/10 shadow-lg"
+                      : "border-border hover:border-primary/50"
+                  }`}
+                >
+                  <div className="flex flex-col items-center gap-3">
+                    <Bike className="w-16 h-16" />
+                    <span className="text-lg font-bold">Vélo</span>
+                    <span className="text-sm font-semibold text-primary">
+                      {tarif?.vehicleType === "velo" ? `${tarif.prixUnitaire} F` : "-"}
                     </span>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-accent/5 cursor-pointer">
-                  <RadioGroupItem value="moto" id="moto" />
-                  <Label htmlFor="moto" className="flex items-center gap-3 cursor-pointer flex-1">
-                    <Car className="w-5 h-5" />
-                    <span className="flex-1">Moto</span>
-                    <span className="font-semibold">
-                      {tarif?.vehicleType === "moto" ? `${tarif.prixUnitaire} FCFA` : "-"}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setVehicleType("moto")}
+                  className={`p-6 rounded-xl border-2 transition-all ${
+                    vehicleType === "moto"
+                      ? "border-primary bg-primary/10 shadow-lg"
+                      : "border-border hover:border-primary/50"
+                  }`}
+                >
+                  <div className="flex flex-col items-center gap-3">
+                    <Car className="w-16 h-16" />
+                    <span className="text-lg font-bold">Moto</span>
+                    <span className="text-sm font-semibold text-primary">
+                      {tarif?.vehicleType === "moto" ? `${tarif.prixUnitaire} F` : "-"}
                     </span>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-accent/5 cursor-pointer">
-                  <RadioGroupItem value="voiture" id="voiture" />
-                  <Label htmlFor="voiture" className="flex items-center gap-3 cursor-pointer flex-1">
-                    <Truck className="w-5 h-5" />
-                    <span className="flex-1">Voiture</span>
-                    <span className="font-semibold">
-                      {tarif?.vehicleType === "voiture" ? `${tarif.prixUnitaire} FCFA` : "-"}
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setVehicleType("voiture")}
+                  className={`p-6 rounded-xl border-2 transition-all ${
+                    vehicleType === "voiture"
+                      ? "border-primary bg-primary/10 shadow-lg"
+                      : "border-border hover:border-primary/50"
+                  }`}
+                >
+                  <div className="flex flex-col items-center gap-3">
+                    <Truck className="w-16 h-16" />
+                    <span className="text-lg font-bold">Voiture</span>
+                    <span className="text-sm font-semibold text-primary">
+                      {tarif?.vehicleType === "voiture" ? `${tarif.prixUnitaire} F` : "-"}
                     </span>
-                  </Label>
-                </div>
-              </RadioGroup>
+                  </div>
+                </button>
+              </div>
             </CardContent>
           </Card>
 
@@ -257,30 +280,41 @@ export default function ParkingDetail() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <RadioGroup value={paymentMethod} onValueChange={(v) => setPaymentMethod(v as any)}>
-                <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-accent/5 cursor-pointer">
-                  <RadioGroupItem value="orange_money" id="orange_money" />
-                  <Label htmlFor="orange_money" className="cursor-pointer flex-1">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-orange-500 flex items-center justify-center text-white font-bold">
-                        OM
-                      </div>
-                      <span>Orange Money</span>
+              <div className="grid grid-cols-2 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod("orange_money")}
+                  className={`p-8 rounded-xl border-2 transition-all ${
+                    paymentMethod === "orange_money"
+                      ? "border-orange-500 bg-orange-50 shadow-lg"
+                      : "border-border hover:border-orange-300"
+                  }`}
+                >
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white shadow-lg">
+                      <span className="text-3xl font-black">OM</span>
                     </div>
-                  </Label>
-                </div>
-                <div className="flex items-center space-x-2 p-4 border rounded-lg hover:bg-accent/5 cursor-pointer">
-                  <RadioGroupItem value="moov_money" id="moov_money" />
-                  <Label htmlFor="moov_money" className="cursor-pointer flex-1">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold">
-                        MM
-                      </div>
-                      <span>Moov Money</span>
+                    <span className="text-xl font-bold text-orange-600">Orange Money</span>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPaymentMethod("moov_money")}
+                  className={`p-8 rounded-xl border-2 transition-all ${
+                    paymentMethod === "moov_money"
+                      ? "border-blue-600 bg-blue-50 shadow-lg"
+                      : "border-border hover:border-blue-300"
+                  }`}
+                >
+                  <div className="flex flex-col items-center gap-4">
+                    <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-600 to-blue-700 flex items-center justify-center text-white shadow-lg">
+                      <span className="text-3xl font-black">MM</span>
                     </div>
-                  </Label>
-                </div>
-              </RadioGroup>
+                    <span className="text-xl font-bold text-blue-600">Moov Money</span>
+                  </div>
+                </button>
+              </div>
             </CardContent>
           </Card>
 
@@ -306,12 +340,22 @@ export default function ParkingDetail() {
               </div>
 
               <Button 
-                className="w-full" 
+                className="w-full text-xl py-8" 
                 size="lg"
                 onClick={handlePayment}
                 disabled={createTransaction.isPending}
               >
-                {createTransaction.isPending ? "Paiement en cours..." : "Déposer mon véhicule"}
+                {createTransaction.isPending ? (
+                  <>
+                    <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-white mr-3"></div>
+                    Paiement en cours...
+                  </>
+                ) : (
+                  <>
+                    <Car className="w-8 h-8 mr-3" />
+                    Déposer mon véhicule
+                  </>
+                )}
               </Button>
             </CardContent>
           </Card>
