@@ -118,9 +118,10 @@ export type InsertParkingAssignment = typeof parkingAssignments.$inferInsert;
  */
 export const agents = mysqlTable("agents", {
   id: int("id").autoincrement().primaryKey(),
-  userId: int("userId").notNull(), // Référence au user
+  name: varchar("name", { length: 255 }).notNull(), // Nom du parqueur
   parkingId: int("parkingId").notNull(),
-  pin: varchar("pin", { length: 4 }).notNull(), // PIN à 4 chiffres
+  qrCode: varchar("qrCode", { length: 255 }).notNull().unique(), // QR code unique pour identification
+  pin: varchar("pin", { length: 4 }).notNull(), // PIN à 4 chiffres (backup)
   isActive: boolean("isActive").default(true).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),

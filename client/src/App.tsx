@@ -6,6 +6,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Parqueur from "./pages/Parqueur";
+import AdminQR from "./pages/AdminQR";
 import Parkings from "./pages/Parkings";
 import ParkingDetail from "./pages/ParkingDetail";
 import MesTickets from "./pages/MesTickets";
@@ -15,6 +16,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/parqueur"} component={Parqueur} />
+      <Route path={"/admin/qr"} component={AdminQR} />
       <Route path={"/parkings"} component={Parkings} />
       <Route path={"/parking/:id"} component={ParkingDetail} />
       <Route path={"/mes-tickets"} component={MesTickets} />

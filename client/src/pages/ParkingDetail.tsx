@@ -23,6 +23,11 @@ export default function ParkingDetail() {
 
   const parkingId = parseInt(id || "0");
   
+  // Si on arrive via scan QR, l'ID du parking est dans l'URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const qrParkingId = urlParams.get('parking');
+  const effectiveParkingId = qrParkingId ? parseInt(qrParkingId) : parkingId;
+  
   const { data: parking, isLoading: parkingLoading } = trpc.parkings.getById.useQuery({ id: parkingId });
   const { data: tarif, isLoading: tarifLoading } = trpc.tarifs.getByType.useQuery(
     { 

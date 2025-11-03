@@ -1,36 +1,16 @@
 # Project TODO
 
-## Phase 1 : Configuration et Structure de Base
+## Phase 1 : Configuration de base
 - [x] Définir le schéma de base de données (parkings, transactions, tarifs)
 - [x] Créer les procédures tRPC pour les fonctionnalités de base
 - [x] Configurer le thème et les couleurs de l'application
 
-## Phase 2 : Interface Utilisateur pour Conducteurs
+## Phase 2 : Interface utilisateur client
 - [x] Page d'accueil avec présentation de l'application
 - [x] Page de recherche de parkings avec carte interactive
 - [x] Page de paiement avec intégration Mobile Money
 - [x] Génération de tickets numériques (QR code)
 - [x] Historique des transactions pour les conducteurs
-
-## Phase 3 : Interface pour Parqueurs
-- [ ] Page de connexion/inscription pour parqueurs
-- [ ] Scanner de QR code pour validation des tickets
-- [ ] Tableau de bord pour parqueurs (statistiques)
-
-## Phase 4 : Interface d'Administration
-- [ ] Tableau de bord administrateur avec statistiques
-- [ ] Gestion des tarifs officiels
-- [ ] Gestion des parqueurs (approbation, suspension)
-- [ ] Rapports et analyses
-
-## Phase 5 : Fonctionnalités Avancées
-- [ ] Notifications push (expiration de stationnement)
-- [ ] Système d'abonnements
-- [ ] Support multilingue (Français/Anglais)
-- [ ] Mode hors ligne (PWA)
-
-## Améliorations demandées
-- [x] Adapter les couleurs de l'application aux couleurs nationales du Burkina Faso (rouge, vert, jaune)
 
 ## Corrections du concept
 - [x] Adapter le système pour le gardiennage de véhicules (dépôt et récupération)
@@ -50,11 +30,23 @@
 
 ## MVP Terrain - Sprint 1
 - [x] Réduire le code ticket de 4 à 3 chiffres
-- [ ] Ajouter le scan QR pour sélection automatique du parking
 - [x] Créer l'application Parqueur avec clavier numérique géant
 - [x] Interface Parqueur: onglets Entrées/Sorties
-- [ ] Mode hors-ligne avec synchronisation automatique
 - [x] Ajouter le paiement cash (géré par le parqueur) - schéma prêt
-- [ ] SMS de confirmation avec le code ticket
 - [x] Système de PIN à 4 chiffres pour les parqueurs - schéma prêt
 - [x] Journal d'actions horodaté pour chaque parqueur - schéma prêt
+
+## Workflow optimisé avec QR code parqueur
+- [x] Générer un QR code unique pour chaque parqueur/parking
+- [x] Le client scanne le QR code du parqueur pour accéder au paiement
+- [x] Le QR code redirige vers la page de paiement du parking spécifique
+- [x] Le client paie et reçoit son code à 3 chiffres
+- [x] Le parqueur tape le code à 3 chiffres pour valider entrée/sortie
+- [x] Page d'administration pour générer et imprimer les QR codes des parkings
+
+## Fonctionnalités futures
+- [ ] Mode hors-ligne avec synchronisation automatique
+- [ ] SMS de confirmation avec le code ticket
+- [ ] Géolocalisation automatique du parking le plus proche
+- [ ] Notifications push pour rappels
+- [ ] Dashboard analytics pour les administrateurs

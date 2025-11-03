@@ -12,10 +12,12 @@ export default function Parqueur() {
   const { user, isAuthenticated, loading } = useAuth();
   const [code, setCode] = useState("");
   const [activeTab, setActiveTab] = useState<"entrees" | "sorties">("entrees");
+  const [lastScannedTicket, setLastScannedTicket] = useState<any>(null);
 
   const parkVehicle = trpc.transactions.parkVehicle.useMutation({
     onSuccess: (data) => {
       toast.success(`Véhicule pris en garde : ${data.transaction.vehicleType.toUpperCase()}`);
+      setLastScannedTicket(data.transaction);
       setCode("");
     },
     onError: (error) => {
@@ -24,8 +26,9 @@ export default function Parqueur() {
   });
 
   const returnVehicle = trpc.transactions.returnVehicle.useMutation({
-    onSuccess: () => {
+    onSuccess: (data) => {
       toast.success("Véhicule rendu au client");
+      setLastScannedTicket(data.transaction);
       setCode("");
     },
     onError: (error) => {
@@ -167,6 +170,29 @@ export default function Parqueur() {
             </Card>
           </TabsContent>
         </Tabs>
+
+        {/* Dernier ticket validé */}
+        {lastScannedTicket && (
+          <Card className="border-2 border-primary">
+            <CardHeader>
+              <CardTitle className="text-center">Dernière opération</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Code:</span>
+                <span className="text-3xl font-black text-primary">{lastScannedTicket.ticketCode}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Véhicule:</span>
+                <span className="font-semibold uppercase">{lastScannedTicket.vehicleType}</span>
+              </div>
+              <div className="flex justify-between items-center">
+                <span className="text-muted-foreground">Montant:</span>
+                <span className="font-semibold">{lastScannedTicket.amount} FCFA</span>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Affichage du code */}
         <Card>

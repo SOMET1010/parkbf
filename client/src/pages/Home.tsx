@@ -66,6 +66,13 @@ export default function Home() {
                       </Button>
                     </Link>
                   )}
+                  {user?.role === 'admin' && (
+                    <Link href="/admin/qr">
+                      <Button size="lg" variant="secondary" className="text-lg px-8">
+                        QR Codes Parkings
+                      </Button>
+                    </Link>
+                  )}
                 </>
               ) : (
                 <a href={getLoginUrl()}>
