@@ -108,7 +108,7 @@ export default function MesTickets() {
                       </div>
                       <div>
                         <CardTitle className="text-2xl font-black">
-                          N° {transaction.ticketNumber}
+                          N° {transaction.ticketCode}
                         </CardTitle>
                         <CardDescription className="text-xs">
                           {new Date(transaction.createdAt).toLocaleString('fr-FR')}
@@ -138,11 +138,19 @@ export default function MesTickets() {
                     </div>
                   </div>
 
-                  {transaction.validatedAt && (
+                  {transaction.parkedAt && (
                     <div className="pt-2 border-t">
-                      <span className="text-sm text-muted-foreground">Validé le:</span>
+                      <span className="text-sm text-muted-foreground">Pris en garde le:</span>
                       <p className="text-sm font-medium">
-                        {new Date(transaction.validatedAt).toLocaleString('fr-FR')}
+                        {new Date(transaction.parkedAt).toLocaleString('fr-FR')}
+                      </p>
+                    </div>
+                  )}
+                  {transaction.returnedAt && (
+                    <div className="pt-2 border-t">
+                      <span className="text-sm text-muted-foreground">Rendu le:</span>
+                      <p className="text-sm font-medium">
+                        {new Date(transaction.returnedAt).toLocaleString('fr-FR')}
                       </p>
                     </div>
                   )}

@@ -94,17 +94,16 @@ export const appRouter = router({
         parkingId: z.number(),
         vehicleType: z.enum(["velo", "moto", "voiture"]),
         amount: z.number(),
-        paymentMethod: z.enum(["orange_money", "moov_money", "especes"]),
+        paymentMethod: z.enum(["orange_money", "moov_money", "cash"]),
         durationHours: z.number().default(24),
-        vehiclePlate: z.string().optional(),
-        vehicleDescription: z.string().optional(),
+        phoneNumber: z.string().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         // Générer un QR code unique
         const qrCode = `PKG-${Date.now()}-${Math.random().toString(36).substring(7).toUpperCase()}`;
         
-        // Générer un numéro de ticket unique (4 chiffres)
-        const ticketNumber = Math.floor(1000 + Math.random() * 9000).toString();
+        // Générer un code de ticket unique (3 chiffres)
+        const ticketCode = Math.floor(100 + Math.random() * 900).toString();
         
         // Calculer la date d'expiration
         const expiresAt = new Date();
@@ -116,11 +115,12 @@ export const appRouter = router({
           vehicleType: input.vehicleType,
           amount: input.amount,
           paymentMethod: input.paymentMethod,
-          paymentStatus: "completed" as const,
+          paymentChannel: "app" as const,
+          status: "paid" as const,
+          phoneNumber: input.phoneNumber,
           qrCode,
-          ticketNumber,
-          vehiclePlate: input.vehiclePlate,
-          vehicleDescription: input.vehicleDescription,
+          ticketCode,
+          paidAt: new Date(),
           expiresAt,
         };
         
@@ -129,7 +129,7 @@ export const appRouter = router({
         return {
           success: true,
           qrCode,
-          ticketNumber,
+          ticketCode,
           expiresAt,
         };
       }),
@@ -138,56 +138,74 @@ export const appRouter = router({
       return await db.getUserTransactions(ctx.user.id);
     }),
     
-    validate: parqueurProcedure
-      .input(z.object({ qrCode: z.string() }))
+    // Nouvelle procédure pour le parqueur : prendre en garde un véhicule
+    parkVehicle: parqueurProcedure
+      .input(z.object({ ticketCode: z.string() }))
       .mutation(async ({ input, ctx }) => {
-        const transaction = await db.getTransactionByQrCode(input.qrCode);
+        const transaction = await db.getTransactionByTicketCode(input.ticketCode);
         
         if (!transaction) {
           throw new TRPCError({ 
             code: 'NOT_FOUND', 
-            message: 'Transaction non trouvée' 
+            message: 'Ticket non trouvé' 
           });
         }
         
-        if (transaction.validatedAt) {
+        if (transaction.parkedAt) {
           throw new TRPCError({ 
             code: 'BAD_REQUEST', 
-            message: 'Ce ticket a déjà été validé' 
+            message: 'Ce véhicule est déjà en garde' 
           });
         }
         
-        if (new Date() > transaction.expiresAt) {
+        if (transaction.status !== 'paid') {
           throw new TRPCError({ 
             code: 'BAD_REQUEST', 
-            message: 'Ce ticket a expiré' 
+            message: 'Ce ticket n\'est pas payé' 
           });
         }
         
-        await db.validateTransaction(input.qrCode, ctx.user.id);
+        await db.markAsParked(transaction.id, ctx.user.id);
         
         return {
           success: true,
           transaction,
         };
       }),
-  }),
-
-  parqueurs: router({
-    myAssignments: parqueurProcedure.query(async ({ ctx }) => {
-      return await db.getParqueurAssignments(ctx.user.id);
-    }),
     
-    assignToParking: adminProcedure
-      .input(z.object({
-        userId: z.number(),
-        parkingId: z.number(),
-      }))
-      .mutation(async ({ input }) => {
-        return await db.createParkingAssignment({
-          userId: input.userId,
-          parkingId: input.parkingId,
-        });
+    // Nouvelle procédure pour le parqueur : rendre un véhicule
+    returnVehicle: parqueurProcedure
+      .input(z.object({ ticketCode: z.string() }))
+      .mutation(async ({ input, ctx }) => {
+        const transaction = await db.getTransactionByTicketCode(input.ticketCode);
+        
+        if (!transaction) {
+          throw new TRPCError({ 
+            code: 'NOT_FOUND', 
+            message: 'Ticket non trouvé' 
+          });
+        }
+        
+        if (!transaction.parkedAt) {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: 'Ce véhicule n\'est pas en garde' 
+          });
+        }
+        
+        if (transaction.returnedAt) {
+          throw new TRPCError({ 
+            code: 'BAD_REQUEST', 
+            message: 'Ce véhicule a déjà été rendu' 
+          });
+        }
+        
+        await db.markAsReturned(transaction.id, ctx.user.id);
+        
+        return {
+          success: true,
+          transaction,
+        };
       }),
   }),
 });

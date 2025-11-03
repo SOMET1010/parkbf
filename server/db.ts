@@ -169,17 +169,39 @@ export async function getUserTransactions(userId: number) {
     .orderBy(desc(transactions.createdAt));
 }
 
-export async function validateTransaction(qrCode: string, parqueurId: number) {
+export async function getTransactionByTicketCode(ticketCode: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(transactions)
+    .where(eq(transactions.ticketCode, ticketCode))
+    .limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function markAsParked(transactionId: number, agentId: number) {
   const db = await getDb();
   if (!db) throw new Error("Database not available");
   
   return await db.update(transactions)
     .set({
-      validatedAt: new Date(),
-      validatedBy: parqueurId,
-      paymentStatus: "completed"
+      parkedAt: new Date(),
+      parkedBy: agentId,
+      status: "parked"
     })
-    .where(eq(transactions.qrCode, qrCode));
+    .where(eq(transactions.id, transactionId));
+}
+
+export async function markAsReturned(transactionId: number, agentId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return await db.update(transactions)
+    .set({
+      returnedAt: new Date(),
+      returnedBy: agentId,
+      status: "returned"
+    })
+    .where(eq(transactions.id, transactionId));
 }
 
 // Parking Assignments

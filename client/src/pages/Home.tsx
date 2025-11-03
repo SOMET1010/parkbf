@@ -49,7 +49,7 @@ export default function Home() {
               Gardiennage de Véhicules Digital au Burkina Faso
             </h2>
             <p className="text-xl text-muted-foreground">
-              Déposez votre véhicule, payez par mobile money et recevez un numéro simple à 4 chiffres. C'est tout !
+              Déposez votre véhicule, payez par mobile money et recevez un numéro simple à 3 chiffres. C'est tout !
             </p>
             <div className="flex gap-4 justify-center pt-4">
               {isAuthenticated ? (
@@ -82,7 +82,7 @@ export default function Home() {
                 </div>
                 <CardTitle>Numéro Simple</CardTitle>
                 <CardDescription>
-                  Un numéro à 4 chiffres facile à retenir. Dites-le au parqueur pour récupérer votre véhicule.
+                  Un numéro à 3 chiffres facile à retenir. Dites-le au parqueur pour récupérer votre véhicule.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -130,7 +130,7 @@ export default function Home() {
                 </div>
                 <CardTitle>Ultra Rapide</CardTitle>
                 <CardDescription>
-                  2 clics pour déposer, 4 chiffres pour récupérer. Simple et rapide pour tout le monde.
+                  2 clics pour déposer, 3 chiffres pour récupérer. Simple et rapide pour tout le monde.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -179,9 +179,9 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-600 to-green-700 text-white flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 3
               </div>
-              <h4 className="text-xl font-semibold">Dites 4 chiffres</h4>
+              <h4 className="text-xl font-semibold">Dites 3 chiffres</h4>
               <p className="text-muted-foreground">
-                Dites votre numéro au parqueur. Pas besoin de lire ou écrire, juste 4 chiffres.
+                Dites votre numéro au parqueur. Pas besoin de lire ou écrire, juste 3 chiffres.
               </p>
             </div>
           </div>

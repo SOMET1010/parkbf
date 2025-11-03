@@ -17,10 +17,9 @@ export default function ParkingDetail() {
   
   const [vehicleType, setVehicleType] = useState<"velo" | "moto" | "voiture">("moto");
   const [paymentMethod, setPaymentMethod] = useState<"orange_money" | "moov_money">("orange_money");
-  const [vehiclePlate, setVehiclePlate] = useState("");
-  const [vehicleDescription, setVehicleDescription] = useState("");
+
   const [showTicket, setShowTicket] = useState(false);
-  const [ticketData, setTicketData] = useState<{ qrCode: string; ticketNumber: string; expiresAt: Date } | null>(null);
+  const [ticketData, setTicketData] = useState<{ qrCode: string; ticketCode: string; expiresAt: Date } | null>(null);
 
   const parkingId = parseInt(id || "0");
   
@@ -37,7 +36,7 @@ export default function ParkingDetail() {
     onSuccess: (data) => {
       setTicketData({
         qrCode: data.qrCode,
-        ticketNumber: data.ticketNumber,
+        ticketCode: data.ticketCode,
         expiresAt: data.expiresAt,
       });
       setShowTicket(true);
@@ -106,8 +105,7 @@ export default function ParkingDetail() {
       amount: tarif.prixUnitaire,
       paymentMethod,
       durationHours: 24,
-      vehiclePlate: vehiclePlate || undefined,
-      vehicleDescription: vehicleDescription || undefined,
+
     });
   };
 
@@ -140,7 +138,7 @@ export default function ParkingDetail() {
               <div className="bg-gradient-to-br from-red-600 via-yellow-400 to-green-600 p-2 rounded-2xl">
                 <div className="bg-white p-8 rounded-xl text-center">
                   <p className="text-lg text-muted-foreground mb-3">Votre numéro de ticket</p>
-                  <p className="text-7xl font-black text-primary tracking-widest mb-6">{ticketData.ticketNumber}</p>
+                  <p className="text-7xl font-black text-primary tracking-widest mb-6">{ticketData.ticketCode}</p>
                   <p className="text-sm text-muted-foreground mb-4">Dites ce numéro au parqueur</p>
                   <div className="border-t pt-4 mt-4">
                     <p className="text-xs text-muted-foreground mb-2">Ou scannez ce QR code</p>

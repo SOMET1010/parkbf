@@ -1,0 +1,9 @@
+{
+  "query": "-- Ajouter les nouvelles colonnes\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS paymentChannel ENUM('app', 'ussd', 'sms', 'cash') DEFAULT 'app' NOT NULL;\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS status ENUM('created', 'paid', 'parked', 'returned', 'cancelled', 'expired') DEFAULT 'created' NOT NULL;\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS phoneNumber VARCHAR(20);\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS ticketCode VARCHAR(3);\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS parkedAt TIMESTAMP;\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS paidAt TIMESTAMP;",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2ShtTNnJ3GMrVMd.3eace5f5f569 --database DQd9psJpWWRBPABLngQK2R --execute -- Ajouter les nouvelles colonnes\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS paymentChannel ENUM('app', 'ussd', 'sms', 'cash') DEFAULT 'app' NOT NULL;\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS status ENUM('created', 'paid', 'parked', 'returned', 'cancelled', 'expired') DEFAULT 'created' NOT NULL;\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS phoneNumber VARCHAR(20);\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS ticketCode VARCHAR(3);\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS parkedAt TIMESTAMP;\nALTER TABLE transactions ADD COLUMN IF NOT EXISTS paidAt TIMESTAMP;",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 4306
+}

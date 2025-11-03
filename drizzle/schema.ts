@@ -80,16 +80,17 @@ export const transactions = mysqlTable("transactions", {
   parkingId: int("parkingId").notNull(),
   vehicleType: mysqlEnum("vehicleType", ["velo", "moto", "voiture"]).notNull(),
   amount: int("amount").notNull(), // Montant en FCFA
-  paymentMethod: mysqlEnum("paymentMethod", ["orange_money", "moov_money", "especes"]).notNull(),
-  paymentStatus: mysqlEnum("paymentStatus", ["pending", "completed", "failed"]).default("pending").notNull(),
+  paymentMethod: mysqlEnum("paymentMethod", ["orange_money", "moov_money", "cash"]).notNull(),
+  paymentChannel: mysqlEnum("paymentChannel", ["app", "ussd", "sms", "cash"]).default("app").notNull(),
+  status: mysqlEnum("status", ["created", "paid", "parked", "returned", "cancelled", "expired"]).default("created").notNull(),
+  phoneNumber: varchar("phoneNumber", { length: 20 }), // Pour SMS
   qrCode: varchar("qrCode", { length: 255 }).notNull().unique(),
-  ticketNumber: varchar("ticketNumber", { length: 50 }).notNull(), // Numéro de ticket pour récupération
-  vehiclePlate: varchar("vehiclePlate", { length: 50 }), // Plaque d'immatriculation
-  vehicleDescription: text("vehicleDescription"), // Description du véhicule
-  depositedAt: timestamp("depositedAt").defaultNow().notNull(), // Heure de dépôt
-  retrievedAt: timestamp("retrievedAt"), // Heure de récupération
-  validatedAt: timestamp("validatedAt"),
-  validatedBy: int("validatedBy"), // ID du parqueur qui a validé
+  ticketCode: varchar("ticketCode", { length: 3 }).notNull().unique(), // Code à 3 chiffres pour récupération
+  parkedAt: timestamp("parkedAt"), // Heure de prise en garde par le parqueur
+  returnedAt: timestamp("returnedAt"), // Heure de retour du véhicule
+  parkedBy: int("parkedBy"), // ID de l'agent qui a pris en garde
+  returnedBy: int("returnedBy"), // ID de l'agent qui a rendu
+  paidAt: timestamp("paidAt"), // Heure de paiement
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   expiresAt: timestamp("expiresAt").notNull(),
 });
@@ -111,3 +112,34 @@ export const parkingAssignments = mysqlTable("parkingAssignments", {
 
 export type ParkingAssignment = typeof parkingAssignments.$inferSelect;
 export type InsertParkingAssignment = typeof parkingAssignments.$inferInsert;
+
+/**
+ * Table des agents (parqueurs) avec PIN
+ */
+export const agents = mysqlTable("agents", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(), // Référence au user
+  parkingId: int("parkingId").notNull(),
+  pin: varchar("pin", { length: 4 }).notNull(), // PIN à 4 chiffres
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Agent = typeof agents.$inferSelect;
+export type InsertAgent = typeof agents.$inferInsert;
+
+/**
+ * Table des événements des agents (journal d'actions)
+ */
+export const agentEvents = mysqlTable("agentEvents", {
+  id: int("id").autoincrement().primaryKey(),
+  agentId: int("agentId").notNull(),
+  transactionId: int("transactionId"),
+  eventType: mysqlEnum("eventType", ["login", "park", "return", "cancel", "offline_sync"]).notNull(),
+  metadata: text("metadata"), // JSON avec détails supplémentaires
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+});
+
+export type AgentEvent = typeof agentEvents.$inferSelect;
+export type InsertAgentEvent = typeof agentEvents.$inferInsert;
