@@ -17,8 +17,10 @@ export default function ParkingDetail() {
   
   const [vehicleType, setVehicleType] = useState<"velo" | "moto" | "voiture">("moto");
   const [paymentMethod, setPaymentMethod] = useState<"orange_money" | "moov_money">("orange_money");
+  const [vehiclePlate, setVehiclePlate] = useState("");
+  const [vehicleDescription, setVehicleDescription] = useState("");
   const [showTicket, setShowTicket] = useState(false);
-  const [ticketData, setTicketData] = useState<{ qrCode: string; expiresAt: Date } | null>(null);
+  const [ticketData, setTicketData] = useState<{ qrCode: string; ticketNumber: string; expiresAt: Date } | null>(null);
 
   const parkingId = parseInt(id || "0");
   
@@ -35,6 +37,7 @@ export default function ParkingDetail() {
     onSuccess: (data) => {
       setTicketData({
         qrCode: data.qrCode,
+        ticketNumber: data.ticketNumber,
         expiresAt: data.expiresAt,
       });
       setShowTicket(true);
@@ -103,6 +106,8 @@ export default function ParkingDetail() {
       amount: tarif.prixUnitaire,
       paymentMethod,
       durationHours: 24,
+      vehiclePlate: vehiclePlate || undefined,
+      vehicleDescription: vehicleDescription || undefined,
     });
   };
 
@@ -126,14 +131,27 @@ export default function ParkingDetail() {
               <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8 text-accent" />
               </div>
-              <CardTitle>Paiement réussi!</CardTitle>
+              <CardTitle>Véhicule déposé !</CardTitle>
               <CardDescription>
-                Présentez ce QR code au parqueur
+                Conservez ce ticket pour récupérer votre véhicule
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="bg-white p-6 rounded-lg flex items-center justify-center">
-                <QRCode value={ticketData.qrCode} size={200} />
+              <div className="bg-gradient-to-br from-red-600 via-yellow-400 to-green-600 p-1 rounded-xl">
+                <div className="bg-white p-6 rounded-lg">
+                  <div className="text-center mb-4">
+                    <p className="text-sm text-muted-foreground mb-2">Numéro de ticket</p>
+                    <p className="text-5xl font-bold text-primary tracking-wider">{ticketData.ticketNumber}</p>
+                  </div>
+                  <div className="flex items-center justify-center">
+                    <QRCode value={ticketData.qrCode} size={180} />
+                  </div>
+                </div>
+              </div>
+              
+              <div className="bg-yellow-50 border-2 border-yellow-400 rounded-lg p-4 text-center">
+                <p className="text-lg font-bold text-yellow-900">Ticket N° {ticketData.ticketNumber}</p>
+                <p className="text-sm text-yellow-700 mt-1">Présentez ce numéro pour récupérer votre véhicule</p>
               </div>
               
               <div className="space-y-2 text-sm">
@@ -195,12 +213,46 @@ export default function ParkingDetail() {
             </CardHeader>
           </Card>
 
+          {/* Vehicle Info */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Informations du véhicule</CardTitle>
+              <CardDescription>
+                Renseignez les informations de votre véhicule pour faciliter sa récupération
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="vehiclePlate">Plaque d'immatriculation (optionnel)</Label>
+                <input
+                  id="vehiclePlate"
+                  type="text"
+                  placeholder="Ex: BF 1234 AB"
+                  value={vehiclePlate}
+                  onChange={(e) => setVehiclePlate(e.target.value)}
+                  className="w-full px-3 py-2 border rounded-md"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="vehicleDescription">Description du véhicule (optionnel)</Label>
+                <input
+                  id="vehicleDescription"
+                  type="text"
+                  placeholder="Ex: Moto rouge Yamaha"
+                  value={vehicleDescription}
+                  onChange={(e) => setVehicleDescription(e.target.value)}
+                  className="w-full px-3 py-2 border rounded-md"
+                />
+              </div>
+            </CardContent>
+          </Card>
+
           {/* Vehicle Type Selection */}
           <Card>
             <CardHeader>
               <CardTitle>Type de véhicule</CardTitle>
               <CardDescription>
-                Sélectionnez le type de véhicule à stationner
+                Sélectionnez le type de véhicule que vous déposez
               </CardDescription>
             </CardHeader>
             <CardContent>

@@ -46,10 +46,10 @@ export default function Home() {
         <div className="container">
           <div className="max-w-3xl mx-auto text-center space-y-6">
             <h2 className="text-4xl md:text-5xl font-bold text-foreground">
-              Stationnement Digital au Burkina Faso
+              Gardiennage de Véhicules Digital au Burkina Faso
             </h2>
             <p className="text-xl text-muted-foreground">
-              Fini les tickets papier et les paiements en espèces. Payez votre stationnement avec Orange Money ou Moov Money en quelques secondes.
+              Déposez votre véhicule en toute sécurité. Payez avec Orange Money ou Moov Money et recevez un ticket numérique pour le récupérer.
             </p>
             <div className="flex gap-4 justify-center pt-4">
               {isAuthenticated ? (
@@ -80,9 +80,9 @@ export default function Home() {
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Smartphone className="w-6 h-6 text-primary" />
                 </div>
-                <CardTitle>100% Digital</CardTitle>
+                <CardTitle>Ticket Numérique</CardTitle>
                 <CardDescription>
-                  Plus besoin de tickets papier. Tout se passe sur votre téléphone avec un QR code unique.
+                  Recevez un numéro de ticket unique sur votre téléphone. Plus besoin de tickets papier qui se perdent.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -106,7 +106,7 @@ export default function Home() {
                 </div>
                 <CardTitle>Tarifs Officiels</CardTitle>
                 <CardDescription>
-                  Respect strict des tarifs fixés par la mairie de Ouagadougou. Transparence garantie.
+                  Respect strict des tarifs fixés par la mairie de Ouagadougou pour le gardiennage. Transparence garantie.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -130,7 +130,7 @@ export default function Home() {
                 </div>
                 <CardTitle>Rapide</CardTitle>
                 <CardDescription>
-                  Payez en quelques secondes et recevez votre ticket numérique instantanément.
+                  Déposez votre véhicule en quelques secondes et recevez votre ticket numérique instantanément.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -142,7 +142,7 @@ export default function Home() {
                 </div>
                 <CardTitle>Multi-véhicules</CardTitle>
                 <CardDescription>
-                  Gérez le stationnement de vos vélos, motos et voitures depuis une seule application.
+                  Déposez vos vélos, motos et voitures en toute sécurité depuis une seule application.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -159,9 +159,9 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-red-600 to-red-700 text-white flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 1
               </div>
-              <h4 className="text-xl font-semibold">Trouvez un parking</h4>
+              <h4 className="text-xl font-semibold">Choisissez un parking</h4>
               <p className="text-muted-foreground">
-                Utilisez la carte pour localiser les parkings disponibles près de vous.
+                Sélectionnez le parking où vous souhaitez déposer votre véhicule en toute sécurité.
               </p>
             </div>
 
@@ -169,9 +169,9 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-500 text-gray-900 flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 2
               </div>
-              <h4 className="text-xl font-semibold">Payez en ligne</h4>
+              <h4 className="text-xl font-semibold">Déposez et payez</h4>
               <p className="text-muted-foreground">
-                Choisissez votre type de véhicule et payez avec Orange Money ou Moov Money.
+                Renseignez les infos de votre véhicule et payez avec Orange Money ou Moov Money.
               </p>
             </div>
 
@@ -179,9 +179,9 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-600 to-green-700 text-white flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 3
               </div>
-              <h4 className="text-xl font-semibold">Présentez votre QR code</h4>
+              <h4 className="text-xl font-semibold">Récupérez avec votre ticket</h4>
               <p className="text-muted-foreground">
-                Le parqueur scanne votre QR code pour valider votre stationnement.
+                Présentez votre numéro de ticket au parqueur pour récupérer votre véhicule.
               </p>
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function Home() {
             <CardContent className="p-12 text-center space-y-6">
               <h3 className="text-3xl font-bold">Prêt à commencer ?</h3>
               <p className="text-lg opacity-90 max-w-2xl mx-auto">
-                Rejoignez des milliers d'automobilistes et motards qui utilisent déjà ParkBF pour un stationnement sans tracas.
+                Rejoignez des milliers d'automobilistes et motards qui utilisent déjà ParkBF pour un gardiennage sécurisé de leurs véhicules.
               </p>
               {isAuthenticated ? (
                 <Link href="/parkings">

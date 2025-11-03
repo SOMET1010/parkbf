@@ -31,3 +31,9 @@
 
 ## Améliorations demandées
 - [x] Adapter les couleurs de l'application aux couleurs nationales du Burkina Faso (rouge, vert, jaune)
+
+## Corrections du concept
+- [x] Adapter le système pour le gardiennage de véhicules (dépôt et récupération)
+- [x] Ajouter un numéro de ticket unique pour récupérer le véhicule
+- [x] Modifier l'interface pour refléter le processus de dépôt/récupération
+- [x] Ajouter un champ pour les informations du véhicule (plaque d'immatriculation, description)

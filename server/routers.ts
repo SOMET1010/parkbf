@@ -96,10 +96,15 @@ export const appRouter = router({
         amount: z.number(),
         paymentMethod: z.enum(["orange_money", "moov_money", "especes"]),
         durationHours: z.number().default(24),
+        vehiclePlate: z.string().optional(),
+        vehicleDescription: z.string().optional(),
       }))
       .mutation(async ({ input, ctx }) => {
         // Générer un QR code unique
         const qrCode = `PKG-${Date.now()}-${Math.random().toString(36).substring(7).toUpperCase()}`;
+        
+        // Générer un numéro de ticket unique (4 chiffres)
+        const ticketNumber = Math.floor(1000 + Math.random() * 9000).toString();
         
         // Calculer la date d'expiration
         const expiresAt = new Date();
@@ -113,6 +118,9 @@ export const appRouter = router({
           paymentMethod: input.paymentMethod,
           paymentStatus: "completed" as const,
           qrCode,
+          ticketNumber,
+          vehiclePlate: input.vehiclePlate,
+          vehicleDescription: input.vehicleDescription,
           expiresAt,
         };
         
@@ -121,6 +129,7 @@ export const appRouter = router({
         return {
           success: true,
           qrCode,
+          ticketNumber,
           expiresAt,
         };
       }),

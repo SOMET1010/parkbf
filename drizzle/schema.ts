@@ -83,6 +83,11 @@ export const transactions = mysqlTable("transactions", {
   paymentMethod: mysqlEnum("paymentMethod", ["orange_money", "moov_money", "especes"]).notNull(),
   paymentStatus: mysqlEnum("paymentStatus", ["pending", "completed", "failed"]).default("pending").notNull(),
   qrCode: varchar("qrCode", { length: 255 }).notNull().unique(),
+  ticketNumber: varchar("ticketNumber", { length: 50 }).notNull(), // Numéro de ticket pour récupération
+  vehiclePlate: varchar("vehiclePlate", { length: 50 }), // Plaque d'immatriculation
+  vehicleDescription: text("vehicleDescription"), // Description du véhicule
+  depositedAt: timestamp("depositedAt").defaultNow().notNull(), // Heure de dépôt
+  retrievedAt: timestamp("retrievedAt"), // Heure de récupération
   validatedAt: timestamp("validatedAt"),
   validatedBy: int("validatedBy"), // ID du parqueur qui a validé
   createdAt: timestamp("createdAt").defaultNow().notNull(),
