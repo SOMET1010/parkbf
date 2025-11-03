@@ -51,13 +51,22 @@ export default function Home() {
             <p className="text-xl text-muted-foreground">
               Déposez votre véhicule, payez par mobile money et recevez un numéro simple à 3 chiffres. C'est tout !
             </p>
-            <div className="flex gap-4 justify-center pt-4">
+            <div className="flex gap-4 justify-center pt-4 flex-wrap">
               {isAuthenticated ? (
-                <Link href="/parkings">
-                  <Button size="lg" className="text-lg px-8">
-                    Trouver un parking
-                  </Button>
-                </Link>
+                <>
+                  <Link href="/parkings">
+                    <Button size="lg" className="text-lg px-8">
+                      Trouver un parking
+                    </Button>
+                  </Link>
+                  {(user?.role === 'parqueur' || user?.role === 'admin') && (
+                    <Link href="/parqueur">
+                      <Button size="lg" variant="outline" className="text-lg px-8 border-2">
+                        Interface Parqueur
+                      </Button>
+                    </Link>
+                  )}
+                </>
               ) : (
                 <a href={getLoginUrl()}>
                   <Button size="lg" className="text-lg px-8">

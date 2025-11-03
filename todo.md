@@ -51,8 +51,8 @@
 ## MVP Terrain - Sprint 1
 - [x] Réduire le code ticket de 4 à 3 chiffres
 - [ ] Ajouter le scan QR pour sélection automatique du parking
-- [ ] Créer l'application Parqueur avec clavier numérique géant
-- [ ] Interface Parqueur: onglets Entrées/Sorties
+- [x] Créer l'application Parqueur avec clavier numérique géant
+- [x] Interface Parqueur: onglets Entrées/Sorties
 - [ ] Mode hors-ligne avec synchronisation automatique
 - [x] Ajouter le paiement cash (géré par le parqueur) - schéma prêt
 - [ ] SMS de confirmation avec le code ticket
