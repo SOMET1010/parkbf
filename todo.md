@@ -50,3 +50,6 @@
 - [ ] Géolocalisation automatique du parking le plus proche
 - [ ] Notifications push pour rappels
 - [ ] Dashboard analytics pour les administrateurs
+
+## Corrections bugs
+- [x] Corriger l'erreur 404 sur la page de profil
