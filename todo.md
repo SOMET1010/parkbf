@@ -53,3 +53,9 @@
 
 ## Corrections bugs
 - [x] Corriger l'erreur 404 sur la page de profil
+
+## Génération APK Android
+- [x] Créer le manifest PWA optimisé
+- [x] Générer les icônes pour Android (différentes tailles)
+- [x] Configurer les meta tags PWA dans index.html
+- [x] Créer le guide de génération d'APK (GUIDE_APK.md)
