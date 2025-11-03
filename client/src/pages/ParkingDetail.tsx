@@ -137,24 +137,21 @@ export default function ParkingDetail() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
-              <div className="bg-gradient-to-br from-red-600 via-yellow-400 to-green-600 p-1 rounded-xl">
-                <div className="bg-white p-6 rounded-lg">
-                  <div className="text-center mb-4">
-                    <p className="text-sm text-muted-foreground mb-2">Numéro de ticket</p>
-                    <p className="text-5xl font-bold text-primary tracking-wider">{ticketData.ticketNumber}</p>
-                  </div>
-                  <div className="flex items-center justify-center">
-                    <QRCode value={ticketData.qrCode} size={180} />
+              <div className="bg-gradient-to-br from-red-600 via-yellow-400 to-green-600 p-2 rounded-2xl">
+                <div className="bg-white p-8 rounded-xl text-center">
+                  <p className="text-lg text-muted-foreground mb-3">Votre numéro de ticket</p>
+                  <p className="text-7xl font-black text-primary tracking-widest mb-6">{ticketData.ticketNumber}</p>
+                  <p className="text-sm text-muted-foreground mb-4">Dites ce numéro au parqueur</p>
+                  <div className="border-t pt-4 mt-4">
+                    <p className="text-xs text-muted-foreground mb-2">Ou scannez ce QR code</p>
+                    <div className="flex items-center justify-center">
+                      <QRCode value={ticketData.qrCode} size={150} />
+                    </div>
                   </div>
                 </div>
               </div>
               
-              <div className="bg-yellow-50 border-2 border-yellow-400 rounded-lg p-4 text-center">
-                <p className="text-lg font-bold text-yellow-900">Ticket N° {ticketData.ticketNumber}</p>
-                <p className="text-sm text-yellow-700 mt-1">Présentez ce numéro pour récupérer votre véhicule</p>
-              </div>
-              
-              <div className="space-y-2 text-sm">
+              <div className="bg-muted/30 rounded-lg p-4 space-y-2 text-sm">
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Parking:</span>
                   <span className="font-medium">{parking.name}</span>
@@ -164,14 +161,8 @@ export default function ParkingDetail() {
                   <span className="font-medium capitalize">{vehicleType}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Montant:</span>
-                  <span className="font-medium">{tarif?.prixUnitaire} FCFA</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Valide jusqu'à:</span>
-                  <span className="font-medium">
-                    {new Date(ticketData.expiresAt).toLocaleString('fr-FR')}
-                  </span>
+                  <span className="text-muted-foreground">Montant payé:</span>
+                  <span className="font-medium text-accent">{tarif?.prixUnitaire} FCFA</span>
                 </div>
               </div>
 
@@ -213,46 +204,12 @@ export default function ParkingDetail() {
             </CardHeader>
           </Card>
 
-          {/* Vehicle Info */}
-          <Card>
-            <CardHeader>
-              <CardTitle>Informations du véhicule</CardTitle>
-              <CardDescription>
-                Renseignez les informations de votre véhicule pour faciliter sa récupération
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="vehiclePlate">Plaque d'immatriculation (optionnel)</Label>
-                <input
-                  id="vehiclePlate"
-                  type="text"
-                  placeholder="Ex: BF 1234 AB"
-                  value={vehiclePlate}
-                  onChange={(e) => setVehiclePlate(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-md"
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="vehicleDescription">Description du véhicule (optionnel)</Label>
-                <input
-                  id="vehicleDescription"
-                  type="text"
-                  placeholder="Ex: Moto rouge Yamaha"
-                  value={vehicleDescription}
-                  onChange={(e) => setVehicleDescription(e.target.value)}
-                  className="w-full px-3 py-2 border rounded-md"
-                />
-              </div>
-            </CardContent>
-          </Card>
-
           {/* Vehicle Type Selection */}
           <Card>
             <CardHeader>
-              <CardTitle>Type de véhicule</CardTitle>
+              <CardTitle>Quel type de véhicule ?</CardTitle>
               <CardDescription>
-                Sélectionnez le type de véhicule que vous déposez
+                Choisissez simplement le type
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -294,9 +251,9 @@ export default function ParkingDetail() {
           {/* Payment Method */}
           <Card>
             <CardHeader>
-              <CardTitle>Méthode de paiement</CardTitle>
+              <CardTitle>Comment payer ?</CardTitle>
               <CardDescription>
-                Choisissez votre mode de paiement mobile
+                Sélectionnez votre méthode
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -354,12 +311,8 @@ export default function ParkingDetail() {
                 onClick={handlePayment}
                 disabled={createTransaction.isPending}
               >
-                {createTransaction.isPending ? "Paiement en cours..." : "Payer maintenant"}
+                {createTransaction.isPending ? "Paiement en cours..." : "Déposer mon véhicule"}
               </Button>
-
-              <p className="text-xs text-muted-foreground text-center">
-                En cliquant sur "Payer maintenant", vous acceptez les conditions d'utilisation et confirmez le paiement via {paymentMethod === "orange_money" ? "Orange Money" : "Moov Money"}.
-              </p>
             </CardContent>
           </Card>
         </div>

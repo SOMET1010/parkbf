@@ -37,3 +37,8 @@
 - [x] Ajouter un numéro de ticket unique pour récupérer le véhicule
 - [x] Modifier l'interface pour refléter le processus de dépôt/récupération
 - [x] Ajouter un champ pour les informations du véhicule (plaque d'immatriculation, description)
+
+## Simplification pour parqueurs
+- [x] Retirer les champs optionnels (plaque, description) pour accélérer le processus
+- [x] Mettre en avant uniquement le numéro de ticket (4 chiffres)
+- [x] Simplifier l'interface pour un processus ultra-rapide

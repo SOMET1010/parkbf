@@ -49,7 +49,7 @@ export default function Home() {
               Gardiennage de Véhicules Digital au Burkina Faso
             </h2>
             <p className="text-xl text-muted-foreground">
-              Déposez votre véhicule en toute sécurité. Payez avec Orange Money ou Moov Money et recevez un ticket numérique pour le récupérer.
+              Déposez votre véhicule, payez par mobile money et recevez un numéro simple à 4 chiffres. C'est tout !
             </p>
             <div className="flex gap-4 justify-center pt-4">
               {isAuthenticated ? (
@@ -80,9 +80,9 @@ export default function Home() {
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Smartphone className="w-6 h-6 text-primary" />
                 </div>
-                <CardTitle>Ticket Numérique</CardTitle>
+                <CardTitle>Numéro Simple</CardTitle>
                 <CardDescription>
-                  Recevez un numéro de ticket unique sur votre téléphone. Plus besoin de tickets papier qui se perdent.
+                  Un numéro à 4 chiffres facile à retenir. Dites-le au parqueur pour récupérer votre véhicule.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -128,9 +128,9 @@ export default function Home() {
                 <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
                   <Clock className="w-6 h-6 text-primary" />
                 </div>
-                <CardTitle>Rapide</CardTitle>
+                <CardTitle>Ultra Rapide</CardTitle>
                 <CardDescription>
-                  Déposez votre véhicule en quelques secondes et recevez votre ticket numérique instantanément.
+                  2 clics pour déposer, 4 chiffres pour récupérer. Simple et rapide pour tout le monde.
                 </CardDescription>
               </CardHeader>
             </Card>
@@ -169,9 +169,9 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-500 text-gray-900 flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 2
               </div>
-              <h4 className="text-xl font-semibold">Déposez et payez</h4>
+              <h4 className="text-xl font-semibold">Payez en 2 clics</h4>
               <p className="text-muted-foreground">
-                Renseignez les infos de votre véhicule et payez avec Orange Money ou Moov Money.
+                Choisissez le type de véhicule, payez avec Orange Money ou Moov Money.
               </p>
             </div>
 
@@ -179,9 +179,9 @@ export default function Home() {
               <div className="w-16 h-16 rounded-full bg-gradient-to-br from-green-600 to-green-700 text-white flex items-center justify-center text-2xl font-bold mx-auto shadow-lg">
                 3
               </div>
-              <h4 className="text-xl font-semibold">Récupérez avec votre ticket</h4>
+              <h4 className="text-xl font-semibold">Dites 4 chiffres</h4>
               <p className="text-muted-foreground">
-                Présentez votre numéro de ticket au parqueur pour récupérer votre véhicule.
+                Dites votre numéro au parqueur. Pas besoin de lire ou écrire, juste 4 chiffres.
               </p>
             </div>
           </div>
