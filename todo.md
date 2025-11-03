@@ -1,0 +1,30 @@
+# Project TODO
+
+## Phase 1 : Configuration et Structure de Base
+- [x] Définir le schéma de base de données (parkings, transactions, tarifs)
+- [x] Créer les procédures tRPC pour les fonctionnalités de base
+- [x] Configurer le thème et les couleurs de l'application
+
+## Phase 2 : Interface Utilisateur pour Conducteurs
+- [x] Page d'accueil avec présentation de l'application
+- [x] Page de recherche de parkings avec carte interactive
+- [x] Page de paiement avec intégration Mobile Money
+- [x] Génération de tickets numériques (QR code)
+- [x] Historique des transactions pour les conducteurs
+
+## Phase 3 : Interface pour Parqueurs
+- [ ] Page de connexion/inscription pour parqueurs
+- [ ] Scanner de QR code pour validation des tickets
+- [ ] Tableau de bord pour parqueurs (statistiques)
+
+## Phase 4 : Interface d'Administration
+- [ ] Tableau de bord administrateur avec statistiques
+- [ ] Gestion des tarifs officiels
+- [ ] Gestion des parqueurs (approbation, suspension)
+- [ ] Rapports et analyses
+
+## Phase 5 : Fonctionnalités Avancées
+- [ ] Notifications push (expiration de stationnement)
+- [ ] Système d'abonnements
+- [ ] Support multilingue (Français/Anglais)
+- [ ] Mode hors ligne (PWA)

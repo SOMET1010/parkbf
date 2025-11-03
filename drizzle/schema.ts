@@ -1,22 +1,16 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { int, mysqlEnum, mysqlTable, text, timestamp, varchar, boolean, decimal } from "drizzle-orm/mysql-core";
 
 /**
  * Core user table backing auth flow.
- * Extend this file with additional tables as your product grows.
- * Columns use camelCase to match both database fields and generated types.
  */
 export const users = mysqlTable("users", {
-  /**
-   * Surrogate primary key. Auto-incremented numeric value managed by the database.
-   * Use this for relations between tables.
-   */
   id: int("id").autoincrement().primaryKey(),
-  /** Manus OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
   loginMethod: varchar("loginMethod", { length: 64 }),
-  role: mysqlEnum("role", ["user", "admin"]).default("user").notNull(),
+  role: mysqlEnum("role", ["user", "admin", "parqueur"]).default("user").notNull(),
+  phoneNumber: varchar("phoneNumber", { length: 20 }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
   lastSignedIn: timestamp("lastSignedIn").defaultNow().notNull(),
@@ -25,4 +19,90 @@ export const users = mysqlTable("users", {
 export type User = typeof users.$inferSelect;
 export type InsertUser = typeof users.$inferInsert;
 
-// TODO: Add your tables here
+/**
+ * Table des parkings
+ */
+export const parkings = mysqlTable("parkings", {
+  id: int("id").autoincrement().primaryKey(),
+  name: varchar("name", { length: 255 }).notNull(),
+  address: text("address").notNull(),
+  latitude: varchar("latitude", { length: 50 }).notNull(),
+  longitude: varchar("longitude", { length: 50 }).notNull(),
+  type: mysqlEnum("type", [
+    "ecole",
+    "hopital",
+    "marche",
+    "administration",
+    "loisir",
+    "cimetiere",
+    "autre"
+  ]).notNull(),
+  capacity: int("capacity"),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Parking = typeof parkings.$inferSelect;
+export type InsertParking = typeof parkings.$inferInsert;
+
+/**
+ * Table des tarifs officiels
+ */
+export const tarifs = mysqlTable("tarifs", {
+  id: int("id").autoincrement().primaryKey(),
+  parkingType: mysqlEnum("parkingType", [
+    "ecole",
+    "hopital",
+    "marche",
+    "administration",
+    "loisir",
+    "cimetiere",
+    "autre"
+  ]).notNull(),
+  vehicleType: mysqlEnum("vehicleType", ["velo", "moto", "voiture"]).notNull(),
+  prixUnitaire: int("prixUnitaire").notNull(), // Prix en FCFA
+  prixAbonnement: int("prixAbonnement"), // Prix abonnement mensuel en FCFA
+  description: text("description"),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type Tarif = typeof tarifs.$inferSelect;
+export type InsertTarif = typeof tarifs.$inferInsert;
+
+/**
+ * Table des transactions de stationnement
+ */
+export const transactions = mysqlTable("transactions", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(),
+  parkingId: int("parkingId").notNull(),
+  vehicleType: mysqlEnum("vehicleType", ["velo", "moto", "voiture"]).notNull(),
+  amount: int("amount").notNull(), // Montant en FCFA
+  paymentMethod: mysqlEnum("paymentMethod", ["orange_money", "moov_money", "especes"]).notNull(),
+  paymentStatus: mysqlEnum("paymentStatus", ["pending", "completed", "failed"]).default("pending").notNull(),
+  qrCode: varchar("qrCode", { length: 255 }).notNull().unique(),
+  validatedAt: timestamp("validatedAt"),
+  validatedBy: int("validatedBy"), // ID du parqueur qui a validé
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  expiresAt: timestamp("expiresAt").notNull(),
+});
+
+export type Transaction = typeof transactions.$inferSelect;
+export type InsertTransaction = typeof transactions.$inferInsert;
+
+/**
+ * Table des parqueurs assignés aux parkings
+ */
+export const parkingAssignments = mysqlTable("parkingAssignments", {
+  id: int("id").autoincrement().primaryKey(),
+  userId: int("userId").notNull(), // Référence au parqueur
+  parkingId: int("parkingId").notNull(),
+  isActive: boolean("isActive").default(true).notNull(),
+  createdAt: timestamp("createdAt").defaultNow().notNull(),
+  updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
+});
+
+export type ParkingAssignment = typeof parkingAssignments.$inferSelect;
+export type InsertParkingAssignment = typeof parkingAssignments.$inferInsert;

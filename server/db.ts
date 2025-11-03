@@ -1,11 +1,21 @@
-import { eq } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import { 
+  InsertUser, 
+  users, 
+  parkings, 
+  tarifs, 
+  transactions, 
+  parkingAssignments,
+  InsertParking,
+  InsertTarif,
+  InsertTransaction,
+  InsertParkingAssignment
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 
-// Lazily create the drizzle instance so local tooling can run without a DB.
 export async function getDb() {
   if (!_db && process.env.DATABASE_URL) {
     try {
@@ -35,7 +45,7 @@ export async function upsertUser(user: InsertUser): Promise<void> {
     };
     const updateSet: Record<string, unknown> = {};
 
-    const textFields = ["name", "email", "loginMethod"] as const;
+    const textFields = ["name", "email", "loginMethod", "phoneNumber"] as const;
     type TextField = (typeof textFields)[number];
 
     const assignNullable = (field: TextField) => {
@@ -85,8 +95,106 @@ export async function getUserByOpenId(openId: string) {
   }
 
   const result = await db.select().from(users).where(eq(users.openId, openId)).limit(1);
-
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// Parkings
+export async function getAllParkings() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(parkings).where(eq(parkings.isActive, true));
+}
+
+export async function getParkingById(id: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(parkings).where(eq(parkings.id, id)).limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createParking(parking: InsertParking) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(parkings).values(parking);
+  return result;
+}
+
+// Tarifs
+export async function getAllTarifs() {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(tarifs);
+}
+
+export async function getTarifByType(parkingType: string, vehicleType: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(tarifs)
+    .where(and(
+      eq(tarifs.parkingType, parkingType as any),
+      eq(tarifs.vehicleType, vehicleType as any)
+    ))
+    .limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function createTarif(tarif: InsertTarif) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(tarifs).values(tarif);
+}
+
+// Transactions
+export async function createTransaction(transaction: InsertTransaction) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  const result = await db.insert(transactions).values(transaction);
+  return result;
+}
+
+export async function getTransactionByQrCode(qrCode: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const result = await db.select().from(transactions)
+    .where(eq(transactions.qrCode, qrCode))
+    .limit(1);
+  return result.length > 0 ? result[0] : undefined;
+}
+
+export async function getUserTransactions(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(transactions)
+    .where(eq(transactions.userId, userId))
+    .orderBy(desc(transactions.createdAt));
+}
+
+export async function validateTransaction(qrCode: string, parqueurId: number) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  
+  return await db.update(transactions)
+    .set({
+      validatedAt: new Date(),
+      validatedBy: parqueurId,
+      paymentStatus: "completed"
+    })
+    .where(eq(transactions.qrCode, qrCode));
+}
+
+// Parking Assignments
+export async function getParqueurAssignments(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return await db.select().from(parkingAssignments)
+    .where(and(
+      eq(parkingAssignments.userId, userId),
+      eq(parkingAssignments.isActive, true)
+    ));
+}
+
+export async function createParkingAssignment(assignment: InsertParkingAssignment) {
+  const db = await getDb();
+  if (!db) throw new Error("Database not available");
+  return await db.insert(parkingAssignments).values(assignment);
+}
